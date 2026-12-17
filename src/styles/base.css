@@ -1,0 +1,119 @@
+/* ---------- Design tokens ---------- */
+:root {
+  --paper: #f3eee3;
+  --paper-2: #e9e2d2;
+  --card: #fffdf7;
+  --ink: #141210;
+  --ink-soft: #6a6356;
+  --line: #141210;
+  --shadow: #141210;
+  --dot: rgba(20, 18, 16, 0.13);
+  --stamp: #e0412b;
+  --hatch: rgba(20, 18, 16, 0.16);
+  --bw: 2.5px;
+  --r: 14px;
+  --font: 'Bricolage Grotesque Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --paper: #13120f;
+  --paper-2: #1c1a16;
+  --card: #201e1a;
+  --ink: #f3eee3;
+  --ink-soft: #a59d8f;
+  --line: #f3eee3;
+  --shadow: #f3eee3;
+  --dot: rgba(243, 238, 227, 0.08);
+  --stamp: #ff6a45;
+  --hatch: rgba(0, 0, 0, 0.22);
+  color-scheme: dark;
+}
+
+/* In night mode the hard shadows glow in each habit's own colour. */
+:root[data-theme='dark'] .accent-shadow {
+  --shadow: var(--accent, #f3eee3);
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--dot) 1.1px, transparent 1.4px);
+  background-size: 18px 18px;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.35;
+  overscroll-behavior-y: none;
+  transition: background-color 0.25s;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.ic {
+  display: block;
+  flex: none;
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px dashed var(--stamp);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
