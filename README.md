@@ -15,8 +15,10 @@ the board, pick the days each one counts on, and tick them off every day. The si
 - Success rate %, current and best streak, total ticks, last 30 days per habit
 - Month calendar per habit (tap a day: done → skipped → cleared), success by weekday,
   last 12 weeks chart
-- Stats screen with overall success rate (week / month / 30 days / all time), perfect
-  days and a leaderboard of your habits
+- Stats screen by week, month, year or all time: swipe left / right (or use the arrows)
+  to go back and forth between periods. Each period shows its success rate, ticks,
+  perfect days, a tick grid of every habit (day by day for a week or month, month by
+  month plus a whole-year heatmap for a year) and a leaderboard
 - 17 ready-made habits with icons, colours and suggested days, plus fully custom ones
 - Reminders at a time you choose, only on the habit's days and not once it's ticked
   (Android app)
