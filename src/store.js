@@ -131,13 +131,11 @@ export function deleteHabit(id) {
 // Set a day's mark: DONE, SKIP, or 0 to clear it.
 export function setMark(id, day, value) {
   const h = getHabit(id);
-  if (!h || day > todayKey()) return;
+  if (!h || day > todayKey() || day < h.start) return;
   const log = { ...h.log };
   if (value === DONE || value === SKIP) log[day] = value;
   else delete log[day];
-  // Ticking a day before the habit's start moves the start back to it.
-  const start = value && day < h.start ? day : h.start;
-  updateHabit(id, { log, start });
+  updateHabit(id, { log });
 }
 
 export function toggleDone(id, day) {
