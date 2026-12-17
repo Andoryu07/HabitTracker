@@ -1,0 +1,31 @@
+{
+  "name": "good-hq",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Good HQ - tick off your daily habits and keep your streaks alive",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "icons": "node scripts/make-icons.mjs && capacitor-assets generate --android",
+    "android:sync": "vite build && cap sync android",
+    "android:open": "cap open android"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.4",
+    "vite-plugin-pwa": "^2.0.0"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.2",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1"
+  }
+}
