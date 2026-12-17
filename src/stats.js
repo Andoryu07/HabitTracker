@@ -114,20 +114,28 @@ export function dayProgress(habits, k, today) {
 export function combinedTally(habits, from, to, today) {
   let done = 0;
   let due = 0;
+  let missed = 0;
+  let skipped = 0;
   for (const h of habits) {
     const t = tally(h, from, to, today);
     done += t.done;
     due += t.due;
+    missed += t.missed;
+    skipped += t.skipped;
   }
-  return { done, due, rate: due ? done / due : null };
+  return { done, due, missed, skipped, rate: due ? done / due : null };
+}
+
+export function firstStart(habits, today) {
+  return habits.reduce((m, h) => (h.start < m ? h.start : m), today);
 }
 
 // Days where every due habit was ticked (today counts once it is complete).
-export function perfectDays(habits, today) {
+// Without a range it counts from the first habit's start until today.
+export function perfectDays(habits, today, from = firstStart(habits, today), to = today) {
   if (!habits.length) return 0;
-  const first = habits.reduce((m, h) => (h.start < m ? h.start : m), today);
   let n = 0;
-  eachDay(first, today, (k) => {
+  eachDay(from, to > today ? today : to, (k) => {
     const p = dayProgress(habits, k, today);
     if (p.due > 0 && p.done === p.due) n++;
   });
