@@ -1,0 +1,152 @@
+.range-seg {
+  margin-bottom: 18px;
+}
+
+.range-seg button {
+  font-size: 12px;
+}
+
+.big-rate {
+  padding: 16px 16px 16px;
+  background: #c6f432;
+  color: #141210;
+}
+
+:root[data-theme='dark'] .big-rate {
+  background: var(--card);
+  color: var(--ink);
+}
+
+.big-rate .label {
+  color: inherit;
+  opacity: 0.7;
+}
+
+.big-rate b {
+  display: block;
+  margin: 4px 0 12px;
+  font-size: 76px;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+}
+
+.big-rate .bar {
+  --accent: #ffcb2e;
+  border-color: #141210;
+  background: #fffdf7;
+}
+
+:root[data-theme='dark'] .big-rate .bar {
+  --accent: #c6f432;
+  border-color: var(--line);
+  background: var(--paper-2);
+}
+
+.big-rate p {
+  margin-top: 10px;
+  font-size: 14px;
+  opacity: 0.75;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.tile {
+  position: relative;
+  min-width: 0;
+  padding: 14px 14px 12px;
+  box-shadow: 3px 3px 0 var(--shadow);
+}
+
+.tile b {
+  display: block;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.tile-ic {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: var(--ink-soft);
+}
+
+.tile .label {
+  font-size: 10px;
+}
+
+.board {
+  display: grid;
+  gap: 14px;
+}
+
+.board-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px 12px 10px;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.board-row:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--shadow);
+}
+
+.board-rank {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.board-row .badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+}
+
+.board-main {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.board-main b {
+  font-size: 17px;
+  font-weight: 800;
+  font-stretch: 80%;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.board-main .label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.board-main .bar {
+  height: 12px;
+}
+
+.board-pct {
+  min-width: 48px;
+  text-align: right;
+  font-size: 18px;
+  font-weight: 800;
+}
