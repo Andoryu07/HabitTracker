@@ -150,3 +150,324 @@
   font-size: 18px;
   font-weight: 800;
 }
+
+/* ---------- Period paging ---------- */
+.period-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+}
+
+.period-nav .icon-btn {
+  width: 44px;
+  height: 44px;
+}
+
+.period-nav .icon-btn:disabled {
+  opacity: 0.25;
+  box-shadow: none;
+}
+
+.period-title {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.period-title .label {
+  display: block;
+}
+
+.period-title b {
+  display: block;
+  margin-top: 2px;
+  font-size: 24px;
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.swipe-hint {
+  margin: 8px 0 16px;
+  text-align: center;
+  text-transform: none;
+  letter-spacing: 0.03em;
+  font-size: 10px;
+  opacity: 0.8;
+}
+
+.period {
+  transition: transform 0.18s;
+}
+
+.period.from-left {
+  animation: from-left 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+
+.period.from-right {
+  animation: from-right 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+
+@keyframes from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-40px) rotate(-0.6deg);
+  }
+}
+
+@keyframes from-right {
+  from {
+    opacity: 0;
+    transform: translateX(40px) rotate(0.6deg);
+  }
+}
+
+/* ---------- Habit x day grid ---------- */
+.mx {
+  display: grid;
+  gap: 14px;
+  padding: 14px 12px 12px;
+}
+
+.mx-cells {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 4px;
+}
+
+.mx.dense .mx-cells {
+  gap: 2px;
+}
+
+.mx-head {
+  margin-bottom: -6px;
+}
+
+.mx-h {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.mx-h small {
+  font-size: 9px;
+  color: var(--ink-soft);
+}
+
+.mx.dense .mx-h {
+  align-items: flex-start;
+  font-size: 9px;
+  color: var(--ink-soft);
+}
+
+.mx-h.today {
+  color: var(--stamp);
+}
+
+.mx-row {
+  display: grid;
+  gap: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.mx-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.mx-badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #141210;
+  border-radius: 7px;
+  background: var(--accent);
+  color: #141210;
+}
+
+.mx-name b {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 800;
+  font-stretch: 80%;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mx-rate {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.mx-total {
+  padding-top: 12px;
+  border-top: 2px dashed color-mix(in srgb, var(--line) 30%, transparent);
+}
+
+.mx-total .mx-name b {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+}
+
+.mx-c {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  max-height: 40px;
+  border: 2px solid var(--line);
+  border-radius: 7px;
+  font-style: normal;
+}
+
+.mx.dense .mx-c {
+  aspect-ratio: 0.5;
+  border-width: 1.5px;
+  border-radius: 2.5px;
+}
+
+.mx-c.done {
+  background: var(--accent);
+  border-color: #141210;
+}
+
+.mx-c.missed {
+  background: var(--paper-2);
+  border-color: color-mix(in srgb, var(--stamp) 70%, var(--line));
+}
+
+.mx-c.skip {
+  border-style: dashed;
+}
+
+.mx-c.pending {
+  border-style: dashed;
+  border-color: var(--stamp);
+}
+
+.mx-c.off,
+.mx-c.before,
+.mx-c.none {
+  border-color: transparent;
+  background: repeating-linear-gradient(-45deg, transparent 0 3px, var(--hatch) 3px 5px);
+}
+
+.mx-c.before {
+  opacity: 0.4;
+}
+
+.mx-c.future {
+  border-color: color-mix(in srgb, var(--line) 15%, transparent);
+  border-style: dotted;
+}
+
+/* Heat cells: the colour shows through a paper layer that fades with the rate. */
+.mx-c.heat {
+  border-color: #141210;
+  background: var(--heat, #c6f432);
+  overflow: hidden;
+}
+
+.mx-c.heat::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--paper-2);
+  opacity: calc(0.92 - var(--p) * 0.92);
+}
+
+.mx-c.heat.own {
+  --heat: var(--accent);
+}
+
+.mx-c.heat em {
+  position: relative;
+}
+
+.mx-c.heat.zero {
+  border-color: color-mix(in srgb, var(--stamp) 70%, var(--line));
+}
+
+.mx-c em {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 800;
+  font-style: normal;
+  color: #141210;
+}
+
+.mx.months .mx-c {
+  aspect-ratio: 1.1;
+}
+
+.mx.months .mx-c.zero em {
+  color: var(--ink-soft);
+}
+
+/* Year heatmap: one column per week, one row per weekday */
+.hm {
+  display: grid;
+  grid-template-rows: repeat(7, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 1.5px;
+}
+
+.hm .mx-c {
+  border-width: 1px;
+  border-radius: 1.5px;
+}
+
+.hm-pad {
+  aspect-ratio: 1;
+}
+
+.lg.heat-lo {
+  border-color: #141210;
+  background: color-mix(in srgb, #c6f432 30%, var(--paper-2));
+}
+
+.lg.heat-hi {
+  border-color: #141210;
+  background: #c6f432;
+}
+
+.mx-c.missed {
+  background-image: linear-gradient(to top right, transparent calc(50% - 1px), color-mix(in srgb, var(--stamp) 75%, transparent) 50%, transparent calc(50% + 1px));
+}
+
+.mx .cal-legend {
+  --accent: #7b93ff;
+  margin-top: 0;
+}
+
+.hm .mx-c.none,
+.hm .mx-c.future {
+  border: 0;
+  background: var(--paper-2);
+}
+
+.hm .mx-c.future {
+  opacity: 0.45;
+}
