@@ -21,7 +21,7 @@ import { statsView } from './views/stats.js';
 import { settingsView } from './views/settings.js';
 import { setupOffline } from './pwa.js';
 import { syncSystemBars, setupBackButton } from './native.js';
-import { syncReminders } from './reminders.js';
+import { syncReminders, setupReminderTaps } from './reminders.js';
 
 const app = document.getElementById('app');
 app.innerHTML = `<main class="shell"></main><nav class="dock" aria-label="Main"></nav>`;
@@ -110,4 +110,5 @@ document.addEventListener('visibilitychange', () => {
 startRouter();
 setupOffline();
 setupBackButton(closeModal);
+setupReminderTaps();
 syncReminders();

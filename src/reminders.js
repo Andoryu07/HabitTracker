@@ -4,6 +4,7 @@
 import { isNative } from './native.js';
 import { activeHabits } from './store.js';
 import { todayKey, addDays, weekday, fromKey } from './dates.js';
+import { go } from './router.js';
 
 const DAYS_AHEAD = 21;
 
@@ -15,6 +16,17 @@ let plugin = null;
 async function api() {
   if (!plugin) plugin = (await import('@capacitor/local-notifications')).LocalNotifications;
   return plugin;
+}
+
+// Tapping a reminder opens the app straight on the Today screen.
+export async function setupReminderTaps() {
+  if (!isNative) return;
+  try {
+    const ln = await api();
+    ln.addListener('localNotificationActionPerformed', () => go('/', { replace: true }));
+  } catch (err) {
+    console.warn('Reminder taps unavailable', err);
+  }
 }
 
 export async function askReminderPermission() {
