@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Good HQ</string>
+    <string name="title_activity_main">Good HQ</string>
+    <string name="package_name">io.github.andoryu07.goodhq</string>
+    <string name="custom_url_scheme">io.github.andoryu07.goodhq</string>
+</resources>
