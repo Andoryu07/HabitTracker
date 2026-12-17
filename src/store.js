@@ -150,8 +150,11 @@ export function toggleDone(id, day) {
 export function moveHabit(id, dir) {
   const list = [...state.habits];
   const i = list.findIndex((h) => h.id === id);
-  const j = i + dir;
-  if (i < 0 || j < 0 || j >= list.length) return;
+  if (i < 0) return;
+  // Step over archived habits so the move is visible on the Today list.
+  let j = i + dir;
+  while (j >= 0 && j < list.length && list[j].archived !== list[i].archived) j += dir;
+  if (j < 0 || j >= list.length) return;
   [list[i], list[j]] = [list[j], list[i]];
   state = { ...state, habits: list };
   commit();
