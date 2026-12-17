@@ -44,6 +44,15 @@
   user-select: none;
 }
 
+a.btn {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+a.btn.primary {
+  color: #141210;
+}
+
 .btn:active {
   transform: translate(3px, 3px);
   box-shadow: 0 0 0 var(--shadow);

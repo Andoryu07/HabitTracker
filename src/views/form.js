@@ -27,7 +27,7 @@ function pickerView(root, onPick) {
         <button class="cat box accent-shadow" data-tpl="${t.id}" style="--accent:${t.color};--i:${i}">
           <span class="badge">${icon(t.icon, { size: 28 })}</span>
           <span class="cat-name">${esc(t.name)}</span>
-          <span class="cat-days label">${esc(t.id === 'custom' ? 'Your rules' : scheduleText(t.days, weekStart, 'narrow'))}</span>
+          <span class="cat-days label">${esc(t.id === 'custom' ? 'Your rules' : scheduleText(t.days, weekStart))}</span>
         </button>`,
         )
         .join('')}
@@ -167,7 +167,7 @@ function formView(root, { habit, templateId, onChangeTemplate }) {
       offDays.length === 0
         ? `<span class="label">Schedule</span><p>Counts <b>every day</b>. Tick it daily to keep the streak.</p>`
         : `<span class="label">Schedule</span><p>Counts on <b>${esc(scheduleText(days, weekStart, 'long'))}</b> (${days.length}× a week).
-           ${esc(offDays.map((d) => dayName(d)).join(', '))} ${offDays.length === 1 ? 'is a day' : 'are days'} off: not tracked, never breaks a streak.</p>`;
+           ${esc(offDays.map((d) => dayName(d)).join(', '))} ${offDays.length === 1 ? "is an off day: it isn't tracked and never breaks" : "are off days: they aren't tracked and never break"} a streak.</p>`;
   };
 
   form.addEventListener('input', updatePreview);
